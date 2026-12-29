@@ -36,6 +36,7 @@ exclude:
   - test-results/
   - tests/e2e/
   - .stylelintrc.json
+  - tools/
 
 defaults:
   - scope:
