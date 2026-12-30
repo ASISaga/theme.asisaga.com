@@ -529,11 +529,11 @@ npm test
 
 ### CI/CD Integration
 
-Tests run automatically via GitHub Actions:
-- On push/PR to main branch
-- Weekly scheduled runs (Sundays)
-- Manual trigger support
-- Artifacts uploaded (reports, screenshots)
+The checks that remain on `main` are:
+- **pages build and deployment** — GitHub Pages builds and deploys the site.
+- **Agent Quality Validation (Dogfooding)** — validates agent-related changes and supports manual runs. Its scheduled runs were disabled by GitHub after inactivity; re-enable this workflow's schedule in Actions settings if recurring agent-quality checks are wanted.
+
+Playwright, accessibility, and SCSS checks are available through the npm scripts above, but are no longer GitHub Actions workflows.
 
 ---
 

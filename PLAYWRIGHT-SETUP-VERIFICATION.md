@@ -1,5 +1,7 @@
 # Playwright Test Configuration Verification
 
+> Historical record: the Playwright GitHub Actions workflow was removed after recurring failures. Playwright remains available for local testing.
+
 ## ✅ Installation Complete
 
 Playwright has been successfully configured for structural regression testing of the Genesis Theme demo page.
@@ -20,11 +22,7 @@ Playwright has been successfully configured for structural regression testing of
    - 8 test categories
    - 72 total test runs (24 tests × 3 viewports)
 
-3. **.github/workflows/playwright.yml** - CI/CD automation
-   - Runs on push/PR to main
-   - Weekly scheduled runs (Sundays)
-   - Manual trigger support
-   - Uploads reports and screenshots as artifacts
+3. **Playwright CI workflow** - Historical workflow; removed after recurring failures
 
 4. **package.json** - Updated with new scripts
    - `test:e2e` - Run tests against live site
@@ -162,11 +160,9 @@ npm run | grep test:e2e
 ```
 ✅ All 5 e2e scripts available
 
-### 4. Verify Workflow
-```bash
-cat .github/workflows/playwright.yml
-```
-✅ Workflow configured for automated testing
+### 4. Current CI Workflow
+
+No Playwright GitHub Actions workflow is currently configured. See the [main branch checks](README.md#cicd-integration) for the workflows that remain.
 
 ## Next Steps
 

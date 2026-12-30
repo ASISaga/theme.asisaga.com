@@ -189,18 +189,9 @@ Custom validation scripts in `.github/skills/*/scripts/`:
 
 ## CI/CD Integration
 
-**GitHub Actions workflow:** `.github/workflows/playwright.yml`
+Playwright tests are available locally through `npm run test:e2e`; there is no Playwright GitHub Actions workflow. See the [main branch checks](../../README.md#cicd-integration) for the workflows that remain.
 
-**Triggers:**
-- Push/PR to main branch
-- Weekly on Sundays
-- Manual workflow dispatch
-
-**Artifacts:**
-- HTML test reports (30-day retention)
-- Screenshots on failure (7-day retention)
-
-→ **Details**: `/docs/PLAYWRIGHT-TESTING.md` (CI/CD Integration section)
+→ **Details**: `/docs/PLAYWRIGHT-TESTING.md`
 
 ## Build Tools
 
