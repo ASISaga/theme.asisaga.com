@@ -72,9 +72,7 @@ Based on the Genesis Theme codebase:
 - `VERBOSE=1 npm run validate:scss:units` - Show all valid patterns
 
 ### CI/CD
-- Workflow: `.github/workflows/scss-validation.yml`
-- Runs on: Push to main, pull requests, manual trigger
-- Checks: Sass compilation + unit validation + StyleLint
+The validator is not currently run by GitHub Actions. Use `npm run validate:scss:units` locally; the checks that remain are listed in the [root README](../../../../README.md#cicd-integration).
 
 ### Agent Intelligence System
 - Skill category: Testing/Validation

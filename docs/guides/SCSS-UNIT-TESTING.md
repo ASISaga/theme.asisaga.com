@@ -120,14 +120,9 @@ if [ $? -ne 0 ]; then
 fi
 ```
 
-### CI/CD Pipeline
+### Automated Checks
 
-The validator runs automatically in GitHub Actions via `.github/workflows/scss-validation.yml`:
-
-```yaml
-- name: Validate unit compatibility
-  run: npm run validate:scss:units
-```
+SCSS validation remains available locally with `npm run validate:scss:units`, but it is no longer run by GitHub Actions. See the [main branch checks](../../README.md#cicd-integration) for the workflows that remain.
 
 ## Troubleshooting
 

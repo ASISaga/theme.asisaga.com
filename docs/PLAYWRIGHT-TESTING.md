@@ -103,25 +103,7 @@ The structural regression tests verify:
 
 ### CI/CD Integration
 
-#### Structural Regression (`playwright.yml`)
-
-Tests run automatically via GitHub Actions (`.github/workflows/playwright.yml`):
-
-- **On push** to main branch
-- **On pull requests** to main branch
-- **On schedule** (weekly, Sundays at midnight UTC)
-- **Manual trigger** via workflow_dispatch
-
-Features:
-- Installs dependencies and Playwright browsers
-- Runs tests with CI-optimized settings
-- Uploads HTML report as artifact (30-day retention)
-- Uploads screenshots on failure (7-day retention)
-- Comments on PR if tests fail
-
-#### Accessibility Audit (`accessibility-audit.yml`)
-
-Audits all site pages against WCAG 2.1 AA using axe-core, targeting the production deployment at `https://theme.asisaga.com`. See [Accessibility Audit Workflow](#accessibility-audit-workflow) for full configuration details.
+Playwright structural and accessibility tests are available for local runs, but are not currently run by GitHub Actions. See the [main branch checks](../README.md#cicd-integration) for the workflows that remain.
 
 ## Testing Against Local Server
 
@@ -180,8 +162,6 @@ npx playwright test --trace on
 ├── tests/e2e/                     # E2E test directory
 │   ├── structural-regression.spec.js
 │   └── README.md
-├── .github/workflows/
-│   └── playwright.yml             # CI workflow
 ├── playwright-report/             # Generated HTML reports (gitignored)
 └── test-results/                  # Test artifacts (gitignored)
 ```
@@ -194,14 +174,6 @@ After running tests, view the HTML report:
 ```bash
 npm run test:e2e:report
 ```
-
-### CI Reports
-
-On CI, reports are uploaded as artifacts:
-- **playwright-report**: Full HTML report (30-day retention)
-- **playwright-screenshots**: Screenshots on failure (7-day retention)
-
-Access artifacts from the GitHub Actions run page.
 
 ## Maintenance
 
@@ -227,12 +199,12 @@ const hero = page.locator('.new-hero-class');
 
 ## Troubleshooting
 
-### Tests Fail on CI but Pass Locally
+### Tests Fail in a Remote Environment
 
 1. Check if using correct base URL (live vs local)
-2. Verify network connectivity on CI
+2. Verify network connectivity
 3. Check browser compatibility
-4. Review CI logs for specific errors
+4. Review the test output for specific errors
 
 ### Network Errors
 
@@ -249,20 +221,13 @@ If tests timeout:
 3. Verify network conditions
 4. Review test logic for unnecessary waits
 
-## Accessibility Audit Workflow
+## Accessibility Audit (Local)
 
 *Last Updated: 2026-04-24*
 
 ### Overview
 
-The accessibility audit workflow (`.github/workflows/accessibility-audit.yml`) navigates every page of the live site at `https://theme.asisaga.com` using Playwright and evaluates each against WCAG 2.1 Level AA using axe-core. It **never fails the build** — all violations are recorded and surfaced as a downloadable Markdown report.
-
-### Trigger Configuration
-
-| Trigger | Details |
-|---------|---------|
-| `schedule` | Weekly, every Monday at 06:00 UTC (`0 6 * * 1`) |
-| `workflow_dispatch` | Manual trigger; accepts an optional `base_url` input to target a staging URL |
+Run the accessibility audit locally with Playwright and axe-core against the configured site or a URL supplied through `BASE_URL`.
 
 ### Required Dependencies
 
@@ -283,7 +248,7 @@ No additional secrets or environment variables are needed for the default config
 BASE_URL env var  →  TEST_LOCAL=1 (localhost:4000)  →  asisaga.github.io/theme.asisaga.com
 ```
 
-The workflow sets `BASE_URL=https://theme.asisaga.com`, so all 16 pages in `accessibility-audit.spec.js` are audited against the production domain.
+The accessibility test suite covers the pages listed below.
 
 ### Pages Audited
 
@@ -305,13 +270,6 @@ The workflow sets `BASE_URL=https://theme.asisaga.com`, so all 16 pages in `acce
 | `/samples/marketing/form.html` | Marketing – Form |
 | `/samples/utility/404.html` | Utility – 404 |
 | `/samples/utility/splash.html` | Utility – Splash |
-
-### Artifacts
-
-| Artifact | Contents | Retention |
-|----------|----------|-----------|
-| `accessibility-audit-report` | `tests/accessibility-audit-report.md` + Playwright HTML report | 90 days |
-| `accessibility-audit-screenshots` | Failure screenshots (uploaded only on error) | 14 days |
 
 ### Running Locally
 

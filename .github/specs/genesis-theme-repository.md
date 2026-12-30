@@ -285,11 +285,9 @@ npm run validate:agents:sync        # Spec synchronization
 
 | Workflow | Purpose | Trigger |
 |----------|---------|---------|
-| `scss-validation.yml` | SCSS compilation + linting | Push/PR |
-| `agent-quality.yml` | Agent quality audit (dogfooding) | Push/PR |
-| `playwright.yml` | E2E regression testing | Push/PR |
+| `agent-quality.yml` | Agent quality audit (dogfooding) | Agent-related changes, schedule, or manual dispatch |
 
-→ **Workflow specification**: `.github/specs/workflows.md`
+GitHub Pages separately runs the `pages build and deployment` check on `main`. The current checks and schedule status are documented in the root [README](../../README.md#cicd-integration).
 
 ## Documentation Resources
 
