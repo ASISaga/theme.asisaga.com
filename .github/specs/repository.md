@@ -2,7 +2,7 @@
 
 **Version**: 1.1.0  
 **Status**: Active  
-**Last Updated**: 2026-03-26
+**Last Updated**: 2026-12-31
 
 ## Overview
 
@@ -10,24 +10,33 @@ The repository follows a tri-layer stack architecture: Data (Figma & DTCG JSON),
 
 ## Implementation Status
 
-> **Note**: The W3C DTCG JSON pipeline described below is the **aspirational target architecture**. The current implementation uses CSS custom properties defined directly in `_sass/ontology/_tokens.scss` and `_sass/ontology/engines/` files. See [`TODO.md`](../../TODO.md) for the gap analysis and planned work.
+This is a partial inventory of the requirements below, not a complete audit
+of every requirement in `.github/specs/`. **Built** means the indicated part
+exists in this checkout; **partial** means only part of the specified path
+exists; **missing** means the specified artifact or integration was not found.
+States do not establish end-to-end correctness.
 
-**Currently implemented:**
-- ✅ CSS custom properties in `_sass/ontology/_tokens.scss` (spacing, sizing, border-radius, motion, typography tokens)
-- ✅ Jekyll assembly via Liquid templates (`_layouts/`, `_includes/`)
-- ✅ SCSS compilation with ontological mixins (89 variants across 6 categories)
-- ✅ Motion library integration (`assets/js/common/motion-*.js`)
+| Requirement | State | Evidence and remaining gap |
+|---|---|---|
+| DTCG token source and SCSS generation | partial | `_design/tokens/*.json` and `.github/skills/style-dictionary/sd.config.mjs` generate `_sass/design/*-generated.scss`, imported by `_sass/ontology/_index.scss`. The specified `_data/tokens.yml` output is absent. |
+| Spring physics token extensions | missing | The checked-in token files do not define the specified stiffness, damping and mass extensions. |
+| Zero hard-coded hex or pixel values in the final build | partial | The token source itself contains pixel values, for example `_design/tokens/5-effects.json`; the final build has not been exhaustively audited. |
+| Figma REST API layout to `_data/layout.yml` | missing | `_design/` contains local blueprints and `_data/design/` contains their copies, but the specified Figma REST-to-YAML integration was not found. |
+| Blueprint synchronization | partial | `.github/skills/blueprint-to-code/scripts/blueprint-sync.sh` resolves local blueprints into `_data/design/`; its dry run reports 25 files would be updated. |
+| Recursive semantic Liquid assembly | partial | `_includes/node.html` implements a recursive blueprint renderer, but production layouts do not call it or consume `_data/layout.yml`. |
+| Jekyll layouts and semantic includes | built | `_layouts/` and `_includes/` provide the theme's existing Liquid assembly. |
+| Dart Sass and ontological mixins | built | `assets/css/style.scss` imports the ontology and theme bundle; `npm test` compiles and validates SCSS. |
+| Figma layout-key driven SCSS generation | missing | The specified `SCSS_Synthesizer` path translating layout keys to CSS was not found. |
+| Motion library integration | partial | `assets/js/common/motion-*.js` supplies Motion utilities and presets, but the specified DTCG-driven `data-motion-type` orchestration was not found. |
+| Named Token_DNA_Validator, Layout_Ontologist, Jekyll_Architect, SCSS_Synthesizer and Physics_Orchestrator skills | missing | Those named skill directories are absent from `.github/skills/`; existing style-dictionary, blueprint and motion skills cover parts of their intended work. |
 
-**Not yet implemented:**
-- ❌ W3C DTCG JSON source file (`tokens.json`)
-- ❌ `_data/tokens.yml` for Jekyll template access
-- ❌ Style Dictionary v4 token transformation pipeline
-- ❌ Figma REST API integration (`layout.json` → `_data/layout.yml`)
-- ❌ Token_DNA_Validator agent skill
-- ❌ Layout_Ontologist agent skill
-- ❌ Jekyll_Architect recursive Liquid template
-- ❌ SCSS_Synthesizer agent skill
-- ❌ Physics_Orchestrator agent skill
+The business requirements in `workflows.md` and `enterprise-capabilities.md`
+describe BusinessInfinity Azure Functions and AOS-backed services, not this
+theme's implementation. Their dispatcher, orchestration, knowledge, risk,
+decision, covenant and agent APIs are absent from this checkout. These specs
+may be stale against Boardroom 5.0 and require an Architect proposal rather
+than implementation in the theme; no conclusion about the other repositories'
+current code is implied.
 
 ## Details
 
